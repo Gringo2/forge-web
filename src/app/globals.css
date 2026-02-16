@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+:root {
+  --background: #090a0b;
+  --foreground: #f0f6fc;
+
+  /* Forge Branding */
+  --magma-start: #FF3D00;
+  --magma-end: #FF9100;
+  --void: #090A0B;
+  --surface: #161B22;
+  --iron-dark: #1f2937;
+  --iron-light: #374151;
+  --border: #30363d;
+  --text-primary: #f0f6fc;
+  --text-secondary: #8b949e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Forge Colors */
+  --color-magma-start: var(--magma-start);
+  --color-magma-end: var(--magma-end);
+  --color-void: var(--void);
+  --color-surface: var(--surface);
+  --color-iron-dark: var(--iron-dark);
+  --color-iron-light: var(--iron-light);
+  --color-zinc-border: var(--border);
+  --color-text-secondary: var(--text-secondary);
+
+  /* Animations */
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-pulse-magma: pulse-magma 3s ease-in-out infinite;
+  --animate-scanline: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes jitter {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(1px, -1px);
+  }
+
+  50% {
+    transform: translate(-1px, 1px);
+  }
+
+  75% {
+    transform: translate(1px, 1px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-magma {
+
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(255, 61, 0, 0.02) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.5;
+  animation: scanline 10s linear infinite;
+}
+
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 0%, rgba(9, 10, 11, 0.4) 100%);
+  pointer-events: none;
+  z-index: 51;
+}
+
+.heat-jitter {
+  animation: jitter 0.1s infinite;
+}
+
+@keyframes text-glitch {
+  0% {
+    text-shadow: 2px 0 0 #ff3d00, -2px 0 0 #00e5ff;
+    transform: translate(0);
+  }
+
+  25% {
+    text-shadow: -2px 0 0 #ff3d00, 2px 0 0 #00e5ff;
+    transform: translate(-1px, 1px);
+  }
+
+  50% {
+    text-shadow: 2px 0 0 #ff3d00, -2px 0 0 #00e5ff;
+    transform: translate(1px, -1px);
+  }
+
+  75% {
+    text-shadow: -2px 0 0 #ff3d00, 2px 0 0 #00e5ff;
+    transform: translate(-1px, -1px);
+  }
+
+  100% {
+    text-shadow: 2px 0 0 #ff3d00, -2px 0 0 #00e5ff;
+    transform: translate(0);
+  }
+}
+
+.text-stress {
+  animation: text-glitch 0.2s infinite;
+  filter: saturate(2) contrast(1.5);
+}
+
+@keyframes meltdown-bg {
+
+  0%,
+  100% {
+    background-color: var(--background);
+  }
+
+  50% {
+    background-color: rgba(255, 61, 0, 0.05);
+  }
+}
+
+.meltdown-active {
+  animation: meltdown-bg 0.5s infinite;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base Industrial Styles */
+.forge-glass {
+  background: rgba(22, 27, 34, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.magma-text {
+  background: linear-gradient(90deg, var(--magma-start), var(--magma-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-forge {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.btn-forge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.05),
+      transparent);
+  transition: 0.5s;
+}
+
+.btn-forge:hover::after {
+  left: 100%;
+}
+
+.btn-forge:active {
+  transform: scale(0.98);
+}
+
+.magma-bg {
+  background: linear-gradient(90deg, var(--magma-start), var(--magma-end));
+}
+
+.btn-forge {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.2s;
+}
+
+.btn-forge:hover {
+  transform: translateY(-2px);
+}
